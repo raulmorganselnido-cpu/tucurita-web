@@ -6,9 +6,11 @@
 <title>TU CURITA</title>
 <meta name="claude:search" content="Página web de presentación de un servicio que conecta pacientes con profesionales de la salud verificados que van a domicilio: médicos, enfermería, psicología, fisioterapia y cuidados. Tiene la lista de servicios, cómo funciona para pacientes y para profesionales, la verificación y un formulario de lista de espera. Diseño azul con ilustraciones y un emblema de radar.">
 <meta name="description" content="¿Hay un profesional de la salud cerca de ti? Te ponemos en contacto. Médicos, enfermería, fisioterapia, psicología y cuidados a domicilio en República Dominicana.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/jakarta-latin.woff2) format("woff2")}
 /* VOICE trustworthy health service, warm, like a premium health insurer's site
    IDEA the app's own radar emblem: someone verified is always near you
    PICTURE hero: radar emblem with the home-care scene; services as an icon grid
@@ -77,6 +79,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:26px;padd
 label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}
 input,select{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px}
 .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin-top:12px}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
 .ok{display:none;background:#e1f5ef;color:#0d6b52;border-radius:14px;padding:14px;margin-top:14px;font-weight:600}
 .ok.on{display:block}
 footer{background:#071a36;color:#cfe0ff;padding:40px 0;font-size:15px}
@@ -151,7 +154,9 @@ footer b{color:#fff}
   <div class="f2"><div><label for="fn">Nombre</label><input id="fn" name="nombre" autocomplete="name" required></div><div><label for="ft">Teléfono o WhatsApp</label><input id="ft" name="telefono" type="tel" autocomplete="tel" required></div></div>
   <label for="fe">Correo</label><input id="fe" name="correo" type="email" autocomplete="email">
   <div class="f2"><div><label for="fp">Provincia</label><select id="fp" name="provincia"></select></div><div><label for="fs" id="fsl">¿Qué servicio te interesa?</label><select id="fs" name="servicio"></select></div></div>
-  <button class="cta blue" type="submit" style="width:100%;margin-top:20px">Apuntarme</button>
+  <p class="small" style="margin:14px 0 0">No escribas aquí datos de salud ni diagnósticos. Solo pedimos lo justo para avisarte.</p>
+  <label class="chk"><input type="checkbox" id="fc" name="consentimiento" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que TU CURITA use estos datos solo para avisarme del lanzamiento.</span></label>
+  <button class="cta blue" type="submit" style="width:100%;margin-top:16px">Apuntarme</button>
   <div class="ok" id="ok" role="status"></div>
  </form>
 </div></section>
@@ -159,6 +164,7 @@ footer b{color:#fff}
 <footer><div class="wrap">
  <div><b>TU CURITA</b><br>Salud a domicilio, cerca de ti.<br>República Dominicana</div>
  <div><b>Emergencias</b><br>Llama al 911</div>
+ <div><b>Legal</b><br><a href="privacidad.html">Política de privacidad</a><br><a href="aviso-legal.html">Aviso legal y condiciones</a><br><a href="privacidad.html#cookies">Cookies: esta web no usa</a></div>
  <div>© 2026 TU CURITA</div>
 </div></footer>
 
@@ -223,7 +229,7 @@ $('svcs').innerHTML=CATS.map(c=>`<div class="svc">${caticon(c)}<div><h3>${c[1]}<
 $('art').innerHTML=radar('#0e4ba8','#13a89e',[[22,34,'#ff7a59'],[98,30,'#7b61ff'],[100,88,'#ffb02e'],[20,92,'#e8476a']])+`<svg class="scene" viewBox="90 4 270 162" aria-label="Una enfermera cura el pie de un señor mayor en su casa">${SC.care()}</svg>`;
 $('nearPro').innerHTML=radar('#e8476a','#ff7a59',[[24,32,'#0e4ba8'],[96,36,'#13a89e'],[92,92,'#0e4ba8']]);
 const ck='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".15"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-$('checks').innerHTML=[['Profesionales verificados','Revisamos título, exequátur, colegiatura, cédula y antecedentes penales contra los originales.'],['Siempre con indicación médica','Curas, sueros, análisis y tratamientos se hacen según la orden de un médico.'],['Pago protegido','Pagas en la app. El profesional cobra cuando completa el servicio. Si nadie puede ir, te devolvemos el dinero.'],['Historial de cada visita','Notas y fotos de cada visita, y aviso inmediato si el profesional te recomienda ver a un médico.']].map(([a,b])=>`<div>${ck}<h3>${a}</h3><p>${b}</p></div>`).join('');
+$('checks').innerHTML=[['Profesionales verificados','Revisamos título, exequátur, colegiatura, cédula y antecedentes penales contra los originales.'],['Siempre con indicación médica','Curas, sueros, análisis y tratamientos se hacen según la orden de un médico.'],['Pago protegido','Pagas en la app. El profesional cobra cuando completa el servicio. Si nadie puede ir, te devolvemos el dinero.'],['Historial de cada visita','Notas y fotos de cada visita, y aviso inmediato si el profesional te recomienda ver a un médico.'],['Tus datos de salud, protegidos','Conexión cifrada, acceso solo para el profesional que te atiende, y nunca vendemos ni compartimos tus datos. Puedes pedir verlos o borrarlos cuando quieras.']].map(([a,b])=>`<div>${ck}<h3>${a}</h3><p>${b}</p></div>`).join('');
 $('fp').innerHTML=ZONAS.map(z=>`<option${z==='Santo Domingo'?' selected':''}>${z}</option>`).join('');
 let tipo='pac';
 const setTab=t=>{tipo=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('fsl').textContent=t==='pac'?'¿Qué servicio te interesa?':'¿Cuál es tu profesión?';$('fs').innerHTML=(t==='pac'?CATS.map(c=>c[1]):['Medicina','Enfermería','Auxiliar de enfermería','Psicología','Fisioterapia','Podología','Nutrición','Bioanálisis','Terapia respiratoria','Terapia de lenguaje','Masajes','Cuidado de niños','Cuidado de mayores','Entrenador personal']).map(x=>`<option>${x}</option>`).join('')};
@@ -232,6 +238,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tab)));
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim(),t=$('ft').value.trim();const ok=$('ok');
  if(!n||!t){ok.textContent='Escribe tu nombre y tu teléfono.';ok.style.background='#fdecea';ok.style.color='#a3241d';ok.classList.add('on');return}
+ if(!$('fc').checked){ok.textContent='Marca la casilla de privacidad para poder apuntarte.';ok.style.background='#fdecea';ok.style.color='#a3241d';ok.classList.add('on');return}
  ok.style.background='';ok.style.color='';
  const msg=`TU CURITA lista de espera\nTipo: ${tipo==='pac'?'Paciente':'Profesional'}\nNombre: ${n}\nTeléfono: ${t}\nCorreo: ${$('fe').value.trim()}\nProvincia: ${$('fp').value}\n${tipo==='pac'?'Servicio':'Profesión'}: ${$('fs').value}`;
  ok.textContent=`Gracias, ${n}. Te avisaremos por WhatsApp o correo.`;
